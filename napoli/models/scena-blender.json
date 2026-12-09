@@ -1,21 +1,26 @@
 {
-  "version": 1,
-  "name": "Olivetti - Napoli · 1930",
-  "file": "scena-blender.enc",
-  "size": 58761912,
+  "version": 2,
+  "name": "Olivetti - Napoli · 1937",
   "kdf": {
     "name": "PBKDF2",
     "hash": "SHA-256",
     "iterations": 600000,
-    "salt": "/4QhajjzOV14s2TU3mOzhA=="
-  },
-  "cipher": {
-    "name": "AES-GCM",
-    "iv": "OUGt8jTa9dc82Csv"
+    "salt": "K48tjr+o6Tsd5DKCws6PWQ=="
   },
   "check": {
-    "iv": "GiXsxqTaniOYOHw2",
-    "data": "RLGPss4B1pQWWNuBsVJOnk9DlXapoFM0Fs4LWGC+TAeblA==",
-    "text": "OLIVETTI-NAPOLI-OK"
+    "iv": "IZ4fMKiYxcrEGeoi",
+    "data": "YQ3PRbstYsiYxN93SPkN3WNHzBmSO9cD8zv/t0fJmiSVjg=="
+  },
+  "variants": {
+    "full": {
+      "file": "scena-blender.enc",
+      "size": 58761912,
+      "iv": "bfdWWjI9j/abyilg"
+    },
+    "mobile": {
+      "file": "scena-blender-mobile.enc",
+      "size": 13312360,
+      "iv": "5NUUD+oOesE6BmcE"
+    }
   }
 }
