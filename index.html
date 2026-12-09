@@ -68,6 +68,9 @@ footer{border-top:1px solid var(--rule)}
 #popup .addr{font-size:10px;line-height:1.55;color:var(--fg-low);margin-bottom:12px}
 #popup .links{display:flex;gap:6px}
 #popup .links a{flex:1;padding:7px 0;text-align:center;border:1px solid var(--fg-low);color:var(--fg);text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+#popup .links a[hidden]{display:none}
+#popup .links a#p3d{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#popup .links a#p3d:hover,#popup .links a#p3d:focus-visible{background:var(--fg-mid);border-color:var(--fg-mid)}
 #popup .links a:hover,#popup .links a:focus-visible{border-color:var(--fg-mid)}
 #popup .x{position:absolute;top:6px;right:8px;background:var(--bg);border:0;color:var(--fg-mid);font:18px/1 var(--font-mono);cursor:pointer;padding:4px 6px}
 
@@ -102,7 +105,7 @@ footer{border-top:1px solid var(--rule)}
         <div class="meta" id="pmeta"></div>
         <div class="arch" id="parch"></div>
         <div class="addr" id="paddr"></div>
-        <div class="links"><a id="pgm" target="_blank" rel="noopener">Google Maps</a><a id="psv" target="_blank" rel="noopener">Street View</a></div>
+        <div class="links"><a id="p3d" hidden>Modello 3D</a><a id="pgm" target="_blank" rel="noopener">Google Maps</a><a id="psv" target="_blank" rel="noopener">Street View</a></div>
       </div>
     </div>
   </div>
@@ -116,7 +119,7 @@ footer{border-top:1px solid var(--rule)}
 <script>
 // ── Showroom inventory (update from the Google My Maps KML export) ──
 const SHOWROOMS = [
-  {city:"Napoli",       lat:40.8430698,  lng:14.2529935,  address:"Via Cardinale Guglielmo Sanfelice, Napoli", architect:"Piero Bottoni, Marcello Nizzoli, Marco Pucci", year:"1939", img:""},
+  {city:"Napoli",       model:"napoli/",       lat:40.8430698,  lng:14.2529935,  address:"Via Cardinale Guglielmo Sanfelice, Napoli", architect:"Piero Bottoni, Marcello Nizzoli, Marco Pucci", year:"1939", img:""},
   {city:"Venezia",      lat:45.4341613,  lng:12.3375454,  address:"Piazza San Marco 101, Venezia",   architect:"Carlo Scarpa",       year:"1958", img:""},
   {city:"Sassari",      lat:40.7249615,  lng:8.5646009,   address:"Piazza d'Italia, Sassari",        architect:"Ubaldo Badas",       year:"1952", img:""},
   {city:"New York",     lat:40.7569075,  lng:-73.9786247, address:"584 5th Ave, New York, NY 10036", architect:"BBPR",               year:"1954", img:""},
@@ -343,6 +346,7 @@ function open(i){
   document.getElementById('paddr').textContent=s.address;
   const img=document.getElementById('pimg'); img.hidden=!s.img; if(s.img) img.src=s.img;
   document.getElementById('pgm').href=`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
+  {const m=document.getElementById('p3d'); m.hidden=!s.model; if(s.model) m.href=s.model;}
   document.getElementById('psv').href=`https://www.google.com/maps/@${s.lat},${s.lng},3a,75y,0h,90t/data=!3m1!1e1`;
   showCoords(s.lat,s.lng);
   draw(); place();
